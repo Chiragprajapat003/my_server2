@@ -8,11 +8,15 @@ const users = [
 ];
 
 app.get("/", (req, res) => {
-  res.send("Express server is running");
+ res.send("my name is chirag");
+});
+app.get("/users/", (req, res) => {
+  res.status(200).json(users);
 });
 
 
-app.get("/users/test/:users_id", (req, res) => {
+app.get("/users/:test/:users_id", (req, res) => {
+    console.log("this is req :",req.params);
     console.log("this is req :",req)
 
   res.status(200).json(users);
